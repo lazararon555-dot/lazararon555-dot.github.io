@@ -3,103 +3,186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vexezz Tweaks — FPS &amp; Ping Optimizer</title>
+  <title>Vexezz — Tweaks</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --panel: #131722;
-      --text: #eef2ff;
-      --muted: #9aa4bf;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #080405;
+      --card: #14070a;
+      --card-hover: #1e0a0f;
+      --red: #ff1e38;
+      --red-dark: #9e0b1c;
+      --text: #fff5f6;
+      --muted: #b8989d;
+      --border: rgba(255, 30, 56, 0.28);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2a060c 0%, var(--bg) 62%);
+      color: var(--text);
       font-family: Inter, system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #171d2e 0%, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 40px 20px;
-    }
-    .wrap { max-width: 980px; margin: 0 auto; }
-    header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 48px;
+      justify-content: center;
+      padding: 36px 18px;
     }
-    .logo { font-weight: 800; letter-spacing: 0.08em; font-size: 1.2rem; }
-    .btn {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #070a10;
+    .wrap {
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
     }
-    .btn.ghost {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      margin-left: 10px;
+    .brand {
+      font-size: clamp(2.8rem, 9vw, 4.6rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      text-shadow: 0 0 28px rgba(255, 30, 56, 0.45);
+      margin-bottom: 8px;
     }
-    .hero { text-align: center; margin-bottom: 56px; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 16px; }
-    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; }
+    .sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 32px;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
+      margin-bottom: 24px;
     }
-    .card {
-      background: var(--panel);
+    .box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 22px;
+      cursor: pointer;
+      transition: 0.18s ease;
+      text-align: left;
+      color: var(--text);
+    }
+    .box:hover {
+      background: var(--card-hover);
+      transform: translateY(-3px);
+      border-color: rgba(255, 30, 56, 0.65);
+    }
+    .box.active {
+      border-color: var(--red);
+      background: linear-gradient(180deg, rgba(255, 30, 56, 0.18), var(--card));
+      box-shadow: 0 0 24px rgba(255, 30, 56, 0.28);
+    }
+    .box .badge {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--red);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .box h2 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+    .box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .panel {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
-    .card h3 { margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
-    .price { font-size: 1.4rem; font-weight: 800; color: var(--accent); margin-bottom: 14px; }
+    .selected-text {
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .selected-text strong {
+      color: var(--red);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border: 1px solid var(--red);
+      cursor: pointer;
+    }
+    .btn.main {
+      background: var(--red);
+      color: #fff;
+    }
+    .btn.main:hover {
+      background: var(--red-dark);
+    }
+    .btn.sec {
+      background: transparent;
+      color: var(--text);
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .panel { flex-direction: column; align-items: stretch; }
+      .actions { justify-content: stretch; }
+      .btn { text-align: center; flex: 1; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="logo">VEXEZZ TWEAKS</div>
-      <a class="btn" href="#packs">Csomagok</a>
-    </header>
+    <div class="brand">Vexezz</div>
+    <p class="sub">Válassz kockát a tweakhez</p>
 
-    <section class="hero">
-      <h1>Alacsonyabb input lag, stabilabb FPS.</h1>
-      <p>Saját Windows és hálózati beállítások kompetitív játékokhoz — egyszerű telepítéssel és visszaállító ponttal.</p>
-      <a class="btn" href="#packs">Letöltés / Csomagok</a>
-      <a class="btn ghost" href="https://discord.com" target="_blank" rel="noopener">Discord</a>
-    </section>
+    <div class="grid">
+      <button class="box active" type="button" data-pack="Zero Ping" data-url="#zero-ping">
+        <span class="badge">Network</span>
+        <h2>Zero Ping</h2>
+        <p>Hálózati beállítások, DNS/route finomhangolás és stabilabb válaszidő.</p>
+      </button>
 
-    <section id="packs" class="grid">
-      <div class="card">
-        <h3>Free Pack</h3>
-        <p>Alap Windows energia- és háttérfolyamat-tisztítás kezdőknek.</p>
-        <div class="price">Ingyenes</div>
-        <a class="btn ghost" href="#download-free">Letöltés</a>
+      <button class="box" type="button" data-pack="FPS Boost" data-url="#fps-boost">
+        <span class="badge">Performance</span>
+        <h2>FPS Boost</h2>
+        <p>Kevesebb stutter, tisztább frametime és magasabb FPS kompetitív játékokhoz.</p>
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="selected-text">
+        Kiválasztva: <strong id="chosenName">Zero Ping</strong>
       </div>
-      <div class="card">
-        <h3>Pro FPS &amp; Ping</h3>
-        <p>Részletes GPU, IRQ, timer és hálózati profilok alacsonyabb késleltetéshez.</p>
-        <div class="price">2 990 Ft</div>
-        <a class="btn" href="https://discord.com" target="_blank" rel="noopener">Igénylés Discordon</a>
+      <div class="actions">
+        <a id="downloadBtn" class="btn main" href="#zero-ping">Letöltés</a>
+        <a class="btn sec" href="https://discord.com" target="_blank" rel="noopener">Discord</a>
       </div>
-      <div class="card">
-        <h3>1-on-1 Setup</h3>
-        <p>Személyre szabott beállítás a saját gépedre és monitorodra hangolva.</p>
-        <div class="price">6 990 Ft</div>
-        <a class="btn ghost" href="https://discord.com" target="_blank" rel="noopener">Időpontfoglalás</a>
-      </div>
-    </section>
+    </div>
   </div>
+
+  <script>
+    const boxes = document.querySelectorAll('.box');
+    const chosenName = document.getElementById('chosenName');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    boxes.forEach((box) => {
+      box.addEventListener('click', () => {
+        boxes.forEach((b) => b.classList.remove('active'));
+        box.classList.add('active');
+        chosenName.textContent = box.dataset.pack;
+        downloadBtn.href = box.dataset.url;
+      });
+    });
+  </script>
 </body>
 </html>

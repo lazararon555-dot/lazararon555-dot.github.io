@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vexezz Tweaks — FPS &amp; Ping Optimizer</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #131722;
+      --text: #eef2ff;
+      --muted: #9aa4bf;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #171d2e 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+    .logo { font-weight: 800; letter-spacing: 0.08em; font-size: 1.2rem; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070a10;
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-left: 10px;
+    }
+    .hero { text-align: center; margin-bottom: 56px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .price { font-size: 1.4rem; font-weight: 800; color: var(--accent); margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">VEXEZZ TWEAKS</div>
+      <a class="btn" href="#packs">Csomagok</a>
+    </header>
+
+    <section class="hero">
+      <h1>Alacsonyabb input lag, stabilabb FPS.</h1>
+      <p>Saját Windows és hálózati beállítások kompetitív játékokhoz — egyszerű telepítéssel és visszaállító ponttal.</p>
+      <a class="btn" href="#packs">Letöltés / Csomagok</a>
+      <a class="btn ghost" href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+    </section>
+
+    <section id="packs" class="grid">
+      <div class="card">
+        <h3>Free Pack</h3>
+        <p>Alap Windows energia- és háttérfolyamat-tisztítás kezdőknek.</p>
+        <div class="price">Ingyenes</div>
+        <a class="btn ghost" href="#download-free">Letöltés</a>
+      </div>
+      <div class="card">
+        <h3>Pro FPS &amp; Ping</h3>
+        <p>Részletes GPU, IRQ, timer és hálózati profilok alacsonyabb késleltetéshez.</p>
+        <div class="price">2 990 Ft</div>
+        <a class="btn" href="https://discord.com" target="_blank" rel="noopener">Igénylés Discordon</a>
+      </div>
+      <div class="card">
+        <h3>1-on-1 Setup</h3>
+        <p>Személyre szabott beállítás a saját gépedre és monitorodra hangolva.</p>
+        <div class="price">6 990 Ft</div>
+        <a class="btn ghost" href="https://discord.com" target="_blank" rel="noopener">Időpontfoglalás</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

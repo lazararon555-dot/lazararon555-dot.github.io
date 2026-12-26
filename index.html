@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vexezz — Tweaks</title>
+  <style>
+    :root {
+      --bg: #070406;
+      --surface: #12090d;
+      --surface-2: #1b0d14;
+      --red: #ff1e38;
+      --red-dark: #a60b1d;
+      --text: #f7f3f5;
+      --muted: #b39aa5;
+      --line: rgba(255, 30, 56, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 420px at 50% -8%, rgba(255, 30, 56, 0.22), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 92vw); margin: 0 auto; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 4, 6, 0.8);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--red); font-size: 1.25rem;
+    }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 84px 0 64px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--red); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.06; letter-spacing: -0.02em; font-weight: 900;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--red); }
+    .hero p {
+      max-width: 620px; margin: 0 auto 30px;
+      color: var(--muted); font-size: 1.05rem;
+    }
+    .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 24px; border-radius: 10px; font-weight: 800; font-size: 0.95rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.16s ease;
+    }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--red); }
+
+    /* Stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px; margin: 44px 0 16px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 20px; text-align: left;
+    }
+    .stat strong { display: block; font-size: 1.5rem; color: var(--text); }
+    .stat span { color: var(--muted); font-size: 0.88rem; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+
+    /* Packs */
+    .packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .pack {
+      background: var(--surface); border: 1.5px solid var(--line);
+      border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px;
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .pack:hover { border-color: rgba(255, 30, 56, 0.6); transform: translateY(-2px); }
+    .pack.selected {
+      border-color: var(--red);
+      background: linear-gradient(180deg, rgba(255, 30, 56, 0.12), var(--surface));
+    }
+    .pack-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .pack h3 { font-size: 1.45rem; }
+    .price { font-weight: 800; color: var(--red); font-size: 1.1rem; }
+    .pack ul { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.94rem; }
+    .pack ul li::before { content: "• "; color: var(--red); font-weight: 900; }
+
+    /* Download bar */
+    .dl-box {
+      margin-top: 22px; background: var(--surface-2); border: 1px solid var(--red);
+      border-radius: 14px; padding: 20px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    /* Ping widget */
+    .ping-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 24px;
+    }
+    .ping-row {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px; margin-top: 16px;
+    }
+    .node {
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: 12px; padding: 16px;
+    }
+    .node .name { color: var(--muted); font-size: 0.85rem; }
+    .node .ms { font-size: 1.5rem; font-weight: 800; color: var(--red); margin-top: 4px; }
+
+    /* FAQ */
+    .faq { display: grid; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 16px 20px;
+    }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 0.94rem; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0;
+      color: var(--muted); font-size: 0.88rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .stats, .packs, .ping-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#">Vexezz</a>
+      <nav class="nav-links">
+        <a href="#csomagok">Csomagok</a>
+        <a href="#ping">Kapcsolat-teszt</a>
+        <a href="#gyik">GYIK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">Windows 10 / 11 • Tweak csomagok</div>
+        <h1>Tiszta teljesítmény.<br /><span>Vexezz</span> módra.</h1>
+        <p>
+          Egyszerű, visszaállítható Windows- és hálózati parancsfájlok gaminghez,
+          beépített kapcsolat-ellenőrzéssel és gyors `.bat` letöltéssel.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#csomagok">Csomagok megnyitása</a>
+          <button class="btn btn-ghost" id="quickPingBtn" type="button">Böngészős késleltetés mérése</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>1-click</strong><span>Visszaállítható energia- és DNS-lépések</span></div>
+          <div class="stat"><strong>0 Ft</strong><span>Alap letölthető csomagok</span></div>
+          <div class="stat"><strong>.BAT</strong><span>Átlátható, szerkeszthető szkript</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="csomagok">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Csomagok</h2>
+          <p>Kattints a kívánt csomagra, majd töltsd le a `.bat` fájlt.</p>
+        </div>
+
+        <div class="packs">
+          <article class="pack selected" data-pack="Zero Ping" data-file="vexezz_zero_ping.bat">
+            <div class="pack-top">
+              <h3>Zero Ping</h3>
+              <span class="price">FREE</span>
+            </div>
+            <ul>
+              <li>DNS gyorsítótár ürítése és Winsock alaphelyzet</li>
+              <li>EU / Cloudflare / Google válaszidő-ellenőrzés</li>
+              <li>Biztonságos újraindítási útmutató</li>
+            </ul>
+          </article>
+
+          <article class="pack" data-pack="FPS Boost" data-file="vexezz_fps_boost.bat">
+            <div class="pack-top">
+              <h3>FPS Boost</h3>
+              <span class="price">FREE</span>
+            </div>
+            <ul>
+              <li>Ideiglenes Windows Temp fájlok takarítása</li>
+              <li>High Performance energiaterv aktiválása</li>
+              <li>Balanced tervre való visszaállító opció</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="dl-box">
+          <div>
+            Kiválasztva: <strong id="selectedLabel">Zero Ping</strong>
+            <div style="color: var(--muted); font-size: 0.88rem;">
+              Futtatás: jobb klikk a letöltött `.bat` fájlra → Futtatás rendszergazdaként.
+            </div>
+          </div>
+          <button class="btn btn-primary" id="downloadBat" type="button">Letöltés (.bat)</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ping">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Gyors kapcsolat-ellenőrzés</h2>
+          <p>Böngészőből HTTP-válaszidőt mér (a pontos Fortnite szerver-pinget a `.bat` menü 1-es pontja méri).</p>
+        </div>
+        <div class="ping-card">
+          <button class="btn btn-ghost" id="runPing" type="button">Mérés indítása</button>
+          <div class="ping-row">
+            <div class="node"><div class="name">Cloudflare Trace</div><div class="ms" id="pCf">—</div></div>
+            <div class="node"><div class="name">GitHub Pages (saját)</div><div class="ms" id="pGh">—</div></div>
+            <div class="node"><div class="name">Állapot</div><div class="ms" id="pStatus">Kész</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gyik">
+      <div class="container">
+        <div class="sec-head">
+          <h2>GYIK</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Biztonságos a `.bat` fájl?</summary>
+            <p>Igen, sima szöveges Windows parancsfájl: jobb klikk → Szerkesztés menüben sorról sorra elolvasható, mit csinál.</p>
+          </details>
+          <details>
+            <summary>Vissza tudom állítani az eredeti beállításokat?</summary>
+            <p>Igen, a menü 6-os pontja visszaállítja a Balanced energiatervet, és a hálózati resetek újraindítás után érvényesülnek.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>Vexezz • lazararon555-dot.github.io</span>
+      <span>Használd saját felelősségre, telepítés előtt érdemes visszaállítási pontot létrehozni.</span>
+    </div>
+  </footer>
+
+  <script>
+    const packs = document.querySelectorAll('.pack');
+    const selectedLabel = document.getElementById('selectedLabel');
+    const downloadBat = document.getElementById('downloadBat');
+    let activePack = { name: 'Zero Ping', file: 'vexezz_zero_ping.bat' };
+
+    packs.forEach((p) => {
+      p.addEventListener('click', () => {
+        packs.forEach((x) => x.classList.remove('selected'));
+        p.classList.add('selected');
+        activePack = { name: p.dataset.pack, file: p.dataset.file };
+        selectedLabel.textContent = activePack.name;
+      });
+    });
+
+    const batContent = [
+      '@echo off',
+      'title Vexezz Tweak v1.0',
+      'color 0C',
+      'chcp 65001 >nul',
+      ':menu',
+      'cls',
+      'echo === VEXEZZ TWEAK v1.0 ===',
+      'echo [1] EU / Cloudflare / Google ping teszt',
+      'echo [2] DNS flush + Winsock reset',
+      'echo [3] Temp fajlok torlese',
+      'echo [4] High Performance energiaterv',
+      'echo [5] Mind (2+3+4)',
+      'echo [6] Visszaallitas (Balanced)',
+      'echo [0] Kilepes',
+      'set /p c="Valasztas: "',
+      'if "%c%"=="1" (ping -n 4 3.64.0.1 & ping -n 4 1.1.1.1 & ping -n 4 8.8.8.8 & pause & goto menu)',
+      'if "%c%"=="2" (ipconfig /flushdns & netsh winsock reset & pause & goto menu)',
+      'if "%c%"=="3" (del /q /f /s "%TEMP%\\*" >nul 2>&1 & pause & goto menu)',
+      'if "%c%"=="4" (powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c & pause & goto menu)',
+      'if "%c%"=="5" (ipconfig /flushdns >nul & del /q /f /s "%TEMP%\\*" >nul 2>&1 & powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c >nul 2>&1 & echo Kesz! & pause & goto menu)',
+      'if "%c%"=="6" (powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e & echo Visszaallitva. & pause & goto menu)',
+      'if "%c%"=="0" exit',
+      'goto menu'
+    ].join('\r\n');
+
+    downloadBat.addEventListener('click', () => {
+      const blob = new Blob([batContent], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = activePack.file;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    async function measureEndpoint(url, targetEl) {
+      const t0 = performance.now();
+      try {
+        await fetch(url, { mode: 'no-cors', cache: 'no-store' });
+        targetEl.textContent = Math.round(performance.now() - t0) + ' ms';
+      } catch {
+        targetEl.textContent = 'N/A';
+      }
+    }
+
+    async function runPing() {
+      const status = document.getElementById('pStatus');
+      status.textContent = 'Mérés...';
+      await Promise.all([
+        measureEndpoint('https://1.1.1.1/cdn-cgi/trace', document.getElementById('pCf')),
+        measureEndpoint(location.origin + '?t=' + Date.now(), document.getElementById('pGh'))
+      ]);
+      status.textContent = 'Kész';
+    }
+
+    document.getElementById('runPing').addEventListener('click', runPing);
+    document.getElementById('quickPingBtn').addEventListener('click', () => {
+      document.getElementById('ping').scrollIntoView({ behavior: 'smooth' });
+      runPing();
+    });
+  </script>
+</body>
+</html>
